@@ -1,38 +1,29 @@
-import { BookOpen, FolderTree, Video, FileText } from 'lucide-react'
+import { Fragment } from 'react'
 import { CATEGORIES } from '../lib/constants.js'
 
-// Petites statistiques affichees en haut de l'accueil :
-// nombre de tutoriels, de categories, de videos et de PDF.
+// Statistiques en bandeau : grands chiffres separes par de fines barres
+// verticales (style editorial, plat, sans icones dans des cercles).
 export default function StatsBar({ tutorials }) {
-  const total = tutorials.length
-  const videoCount = tutorials.filter((t) => t.type === 'video').length
-  const pdfCount = tutorials.filter((t) => t.type === 'pdf').length
-
   const stats = [
-    { icon: BookOpen, label: 'Tutoriels', value: total },
-    { icon: FolderTree, label: 'Categories', value: CATEGORIES.length },
-    { icon: Video, label: 'Videos', value: videoCount },
-    { icon: FileText, label: 'Documents PDF', value: pdfCount },
+    { value: tutorials.length, label: 'Tutoriels' },
+    { value: CATEGORIES.length, label: 'Categories' },
+    { value: tutorials.filter((t) => t.type === 'video').length, label: 'Videos' },
+    { value: tutorials.filter((t) => t.type === 'pdf').length, label: 'Documents PDF' },
   ]
 
   return (
-    <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
-      {stats.map((stat) => {
-        const Icon = stat.icon
-        return (
-          <div key={stat.label} className="card flex items-center gap-3 p-4">
-            <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-violet-500 to-brand-500 text-white">
-              <Icon className="h-5 w-5" />
-            </span>
-            <div>
-              <div className="text-2xl font-extrabold leading-none text-navy-900 dark:text-white">
-                {stat.value}
-              </div>
-              <div className="text-xs font-medium text-navy-500 dark:text-navy-300">{stat.label}</div>
+    <div className="flex flex-wrap items-center gap-x-10 gap-y-4 rounded-xl border border-navy-200 bg-white px-6 py-5 dark:border-navy-700 dark:bg-navy-900 sm:gap-x-12">
+      {stats.map((stat, i) => (
+        <Fragment key={stat.label}>
+          {i > 0 && <span className="hidden h-9 w-px bg-navy-200 dark:bg-navy-700 sm:block" />}
+          <div>
+            <div className="font-display text-2xl font-semibold tabular-nums text-navy-900 dark:text-white">
+              {stat.value}
             </div>
+            <div className="mt-0.5 text-xs font-medium text-navy-500 dark:text-navy-400">{stat.label}</div>
           </div>
-        )
-      })}
+        </Fragment>
+      ))}
     </div>
   )
 }

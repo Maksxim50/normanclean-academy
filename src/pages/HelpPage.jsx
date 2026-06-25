@@ -15,7 +15,7 @@ import SectionHeading from '../components/SectionHeading.jsx'
 function Feature({ icon: Icon, title, children }) {
   return (
     <div className="card p-5">
-      <span className="grid h-11 w-11 place-items-center rounded-xl bg-gradient-to-br from-violet-500 to-brand-500 text-white">
+      <span className="icon-badge h-11 w-11">
         <Icon className="h-5 w-5" />
       </span>
       <h3 className="mt-3 font-bold text-navy-900 dark:text-white">{title}</h3>
@@ -115,7 +115,7 @@ export default function HelpPage() {
       </div>
 
       {/* Encart final */}
-      <div className="mt-10 rounded-3xl bg-gradient-to-r from-violet-600 to-brand-500 p-8 text-center text-white">
+      <div className="mt-10 rounded-2xl bg-brand-600 p-8 text-center text-white dark:bg-brand-700">
         <h3 className="text-xl font-bold">Besoin d'aller plus loin ?</h3>
         <p className="mx-auto mt-2 max-w-lg text-white/80">
           Le fichier <code className="rounded bg-white/15 px-1">README.md</code> du projet contient

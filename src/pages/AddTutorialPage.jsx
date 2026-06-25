@@ -89,7 +89,7 @@ export default function AddTutorialPage() {
           },
         ].map((step) => (
           <li key={step.n} className="card p-5">
-            <span className="grid h-9 w-9 place-items-center rounded-full bg-gradient-to-br from-violet-600 to-brand-500 text-sm font-bold text-white">
+            <span className="grid h-9 w-9 place-items-center rounded-full bg-brand-600 text-sm font-bold text-white dark:bg-brand-500 dark:text-navy-950">
               {step.n}
             </span>
             <h3 className="mt-3 font-bold text-navy-900 dark:text-white">{step.t}</h3>
@@ -196,8 +196,8 @@ export default function AddTutorialPage() {
             <code>{jsonOutput}</code>
           </pre>
 
-          <div className="mt-4 flex gap-3 rounded-2xl bg-violet-50 p-4 text-sm text-navy-700 dark:bg-navy-800 dark:text-navy-200">
-            <Wand2 className="h-5 w-5 shrink-0 text-violet-600" />
+          <div className="mt-4 flex gap-3 rounded-2xl bg-brand-50 p-4 text-sm text-navy-700 dark:bg-navy-800 dark:text-navy-200">
+            <Wand2 className="h-5 w-5 shrink-0 text-brand-600 dark:text-brand-300" />
             <p>
               L'identifiant <code className="rounded bg-white/70 px-1 dark:bg-navy-900">id</code> est genere
               automatiquement a partir du titre. Verifiez simplement qu'il n'existe pas deja dans le fichier.

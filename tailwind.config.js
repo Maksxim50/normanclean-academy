@@ -1,79 +1,70 @@
 /** @type {import('tailwindcss').Config} */
 
-// Configuration de Tailwind CSS (le systeme de design / les couleurs).
-// C'est ici que sont definies les couleurs "maison" de Normanclean Academy.
-// Vous pouvez changer les codes couleur (#xxxxxx) pour adapter la charte.
+// Systeme de design "Clair & epure" (style logiciel pro type Linear / Stripe).
+// Palette : neutres "encre" (navy) + UN seul accent vert sapin (brand).
+// Pour reteinter tout le site, changez simplement l'accent (brand) ci-dessous.
 export default {
-  // On active le mode sombre via une classe "dark" ajoutee sur la page.
   darkMode: 'class',
-
-  // Fichiers que Tailwind doit analyser pour generer les styles.
   content: ['./index.html', './src/**/*.{js,jsx}'],
 
   theme: {
     extend: {
-      // Police de caracteres moderne (chargee dans index.html).
+      // Titres : Geist (du caractere, geometrique). Texte : Inter (lisibilite).
       fontFamily: {
         sans: ['Inter', 'system-ui', 'Avenir', 'Helvetica', 'Arial', 'sans-serif'],
+        display: ['Geist', 'Inter', 'system-ui', 'sans-serif'],
       },
 
       colors: {
-        // Bleu fonce "premium" : utilise pour le fond sombre et les titres.
+        // Neutres "encre" : du fond clair (#F7F8F8) au texte presque noir (#121817).
         navy: {
-          50: '#f1f4fb',
-          100: '#e1e8f6',
-          200: '#c3d0ec',
-          300: '#9bb0de',
-          400: '#6b86cb',
-          500: '#4a64b8',
-          600: '#394e9b',
-          700: '#2f3f7e',
-          800: '#1f2a55',
-          900: '#141b3a',
-          950: '#0b1024',
+          50: '#f7f8f8',
+          100: '#eef0ef',
+          200: '#e4e7e6',
+          300: '#cdd2d0',
+          400: '#9ba3a0',
+          500: '#5b6562',
+          600: '#434b49',
+          700: '#232a28',
+          800: '#18201e',
+          900: '#121817',
+          950: '#0b0f0e',
         },
-        // Rose / violet : la touche "Normanclean" rappelee partout dans l'interface.
+        // Accent unique : vert sapin "operationnel", serieux et rassurant.
         brand: {
-          50: '#fdf2f8',
-          100: '#fce7f3',
-          200: '#fbcfe8',
-          300: '#f9a8d4',
-          400: '#f472b6',
-          500: '#ec4899',
-          600: '#db2777',
-          700: '#be185d',
-          800: '#9d174d',
-          900: '#831843',
-        },
-        // Violet d'appui pour les degrades.
-        violet: {
-          400: '#a78bfa',
-          500: '#8b5cf6',
-          600: '#7c3aed',
+          50: '#e6f4ef',
+          100: '#c7e7dd',
+          200: '#9bd4c3',
+          300: '#5fb9a1',
+          400: '#2c9a7e',
+          500: '#16a085',
+          600: '#0e7c66',
+          700: '#0b6353',
+          800: '#0a4e43',
+          900: '#083d35',
         },
       },
 
-      // Coins arrondis "doux" pour un rendu moderne (cartes, boutons).
       borderRadius: {
+        xl: '0.75rem',
         '2xl': '1rem',
-        '3xl': '1.5rem',
       },
 
-      // Ombres legeres pour faire "flotter" les cartes.
+      // Ombres TRES discretes (hairline + whisper) : la profondeur vient des
+      // bordures fines de 1px, pas des ombres ou des lueurs.
       boxShadow: {
-        card: '0 4px 20px -4px rgba(20, 27, 58, 0.10)',
-        'card-hover': '0 12px 32px -8px rgba(20, 27, 58, 0.22)',
+        card: '0 1px 2px rgba(14, 19, 17, 0.04)',
+        'card-hover': '0 1px 2px rgba(14, 19, 17, 0.05), 0 10px 28px -14px rgba(14, 19, 17, 0.18)',
       },
 
-      // Petite animation d'apparition des cartes.
       keyframes: {
         'fade-up': {
-          '0%': { opacity: '0', transform: 'translateY(12px)' },
+          '0%': { opacity: '0', transform: 'translateY(10px)' },
           '100%': { opacity: '1', transform: 'translateY(0)' },
         },
       },
       animation: {
-        'fade-up': 'fade-up 0.4s ease-out both',
+        'fade-up': 'fade-up 0.45s cubic-bezier(0.22, 1, 0.36, 1) both',
       },
     },
   },

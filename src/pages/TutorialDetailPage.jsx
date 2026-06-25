@@ -130,7 +130,7 @@ export default function TutorialDetailPage() {
               </Badge>
             )}
             {tutorial.featured && (
-              <Badge color="bg-amber-100 text-amber-700 dark:bg-amber-500/15 dark:text-amber-300" icon={Star}>
+              <Badge color="text-brand-700 ring-1 ring-inset ring-brand-600/25 dark:text-brand-300 dark:ring-brand-500/30" icon={Star}>
                 A la une
               </Badge>
             )}
@@ -164,7 +164,7 @@ export default function TutorialDetailPage() {
               type="button"
               onClick={() => toggleFavorite(tutorial.id)}
               aria-pressed={favorite}
-              className={favorite ? 'btn bg-brand-500 text-white' : 'btn-ghost'}
+              className={favorite ? 'btn bg-brand-600 text-white dark:bg-brand-500 dark:text-navy-950' : 'btn-ghost'}
             >
               <Heart className={`h-4 w-4 ${favorite ? 'fill-white' : ''}`} />
               {favorite ? 'Dans vos favoris' : 'Ajouter aux favoris'}

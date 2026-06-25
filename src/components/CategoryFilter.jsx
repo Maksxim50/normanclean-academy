@@ -15,7 +15,7 @@ export default function CategoryFilter({ active, onChange, counts = {} }) {
         onClick={() => onChange('')}
         className={`${baseChip} ${
           active === ''
-            ? 'border-transparent bg-gradient-to-r from-violet-600 to-brand-500 text-white shadow-card'
+            ? 'border-transparent bg-brand-600 text-white dark:bg-brand-500 dark:text-navy-950'
             : 'border-navy-200 bg-white text-navy-700 hover:border-brand-300 dark:border-navy-700 dark:bg-navy-900 dark:text-navy-100'
         }`}
       >
@@ -34,7 +34,7 @@ export default function CategoryFilter({ active, onChange, counts = {} }) {
             onClick={() => onChange(isActive ? '' : cat.id)}
             className={`${baseChip} ${
               isActive
-                ? 'border-transparent bg-gradient-to-r from-violet-600 to-brand-500 text-white shadow-card'
+                ? 'border-transparent bg-brand-600 text-white dark:bg-brand-500 dark:text-navy-950'
                 : 'border-navy-200 bg-white text-navy-700 hover:border-brand-300 dark:border-navy-700 dark:bg-navy-900 dark:text-navy-100'
             }`}
           >

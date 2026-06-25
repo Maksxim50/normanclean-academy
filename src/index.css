@@ -1,9 +1,9 @@
 /* ============================================================
-   Styles globaux de Normanclean Academy
+   Styles globaux de Normanclean Academy — direction "Clair & epure"
    ------------------------------------------------------------
-   Les 3 lignes "@tailwind" ci-dessous chargent tout Tailwind CSS.
-   En dessous, on definit quelques classes "maison" reutilisables
-   (boutons, cartes, puces...) pour garder un code propre.
+   Surfaces plates, bordures fines (1px), ombres quasi nulles.
+   La profondeur vient des bordures et de la hierarchie, pas des
+   degrades, lueurs ou textures.
    ============================================================ */
 
 @tailwind base;
@@ -18,44 +18,63 @@
   body {
     @apply bg-navy-50 text-navy-900 font-sans antialiased;
   }
-
-  /* Couleurs du fond en mode sombre */
   .dark body {
     @apply bg-navy-950 text-navy-100;
   }
 
-  /* Apparence du focus clavier (accessibilite) */
+  /* Titres : police Geist, tracking serre, pas de mots orphelins. */
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display tracking-tight;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+
+  /* Focus clavier visible (accessibilite). */
   :focus-visible {
-    @apply outline-none ring-2 ring-brand-500 ring-offset-2 ring-offset-white;
+    @apply outline-none ring-2 ring-brand-600 ring-offset-2 ring-offset-navy-50;
   }
   .dark :focus-visible {
-    @apply ring-offset-navy-950;
+    @apply ring-brand-500 ring-offset-navy-950;
   }
 }
 
 @layer components {
-  /* ---- Boutons ---- */
+  /* ---- Boutons (rayon doux "logiciel", effet de clic) ---- */
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5
-           text-sm font-semibold transition-all duration-200 disabled:opacity-50;
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm
+           font-semibold tracking-tight transition-all duration-150
+           active:scale-[0.98] disabled:opacity-50 disabled:active:scale-100;
   }
   .btn-primary {
-    @apply btn bg-gradient-to-r from-violet-600 to-brand-500 text-white
-           shadow-card hover:shadow-card-hover hover:-translate-y-0.5;
+    @apply btn bg-brand-600 text-white hover:bg-brand-700;
+  }
+  .dark .btn-primary {
+    @apply bg-brand-500 text-navy-950 hover:bg-brand-400;
   }
   .btn-ghost {
-    @apply btn bg-white text-navy-800 ring-1 ring-navy-200 hover:bg-navy-50;
+    @apply btn bg-white text-navy-800 ring-1 ring-navy-200 hover:bg-navy-100 hover:ring-navy-300;
   }
   .dark .btn-ghost {
-    @apply bg-navy-900 text-navy-100 ring-navy-800 hover:bg-navy-800;
+    @apply bg-navy-900 text-navy-100 ring-navy-700 hover:bg-navy-800 hover:ring-navy-600;
   }
 
-  /* ---- Carte generique ---- */
+  /* ---- Carte plate a bordure fine ---- */
   .card {
-    @apply rounded-3xl bg-white shadow-card ring-1 ring-navy-100 transition-all duration-300;
+    @apply rounded-xl bg-white shadow-card ring-1 ring-navy-200 transition-all duration-200;
   }
   .dark .card {
-    @apply bg-navy-900 ring-navy-800;
+    @apply bg-navy-900 ring-navy-700;
+  }
+
+  /* ---- Pastille d'icone (accent vert tres doux) ---- */
+  .icon-badge {
+    @apply grid place-items-center rounded-lg bg-brand-600/10 text-brand-700
+           dark:bg-brand-500/15 dark:text-brand-300;
   }
 
   /* ---- Puce / tag ---- */
@@ -63,27 +82,27 @@
     @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium;
   }
 
-  /* ---- Champ de saisie ---- */
+  /* ---- Champ de saisie (bordure fine, focus accent) ---- */
   .input {
-    @apply w-full rounded-2xl border border-navy-200 bg-white px-4 py-3 text-sm
+    @apply w-full rounded-lg border border-navy-200 bg-white px-4 py-2.5 text-sm
            text-navy-900 placeholder-navy-400 transition
-           focus:border-brand-400 focus:ring-2 focus:ring-brand-200;
+           focus:border-brand-500 focus:ring-1 focus:ring-brand-500;
   }
   .dark .input {
     @apply border-navy-700 bg-navy-900 text-navy-100 placeholder-navy-500
-           focus:border-brand-500 focus:ring-brand-900;
+           focus:border-brand-500 focus:ring-brand-500;
   }
 }
 
-/* Barre de defilement discrete */
+/* Barre de defilement neutre et discrete. */
 ::-webkit-scrollbar {
   width: 10px;
   height: 10px;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(124, 58, 237, 0.3);
+  background: rgba(91, 101, 98, 0.3);
   border-radius: 999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(124, 58, 237, 0.5);
+  background: rgba(91, 101, 98, 0.5);
 }
