@@ -1,0 +1,12 @@
+# Dependances installees par npm (ne jamais envoyer sur GitHub)
+node_modules
+
+# Dossier genere lors de la construction du site
+dist
+
+# Fichiers systeme / editeur
+.DS_Store
+*.local
+.vscode/*
+!.vscode/extensions.json
+npm-debug.log*
